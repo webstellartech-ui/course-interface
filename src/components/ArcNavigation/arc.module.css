@@ -1,0 +1,224 @@
+.container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* SVG Arc - large circle partially off-screen */
+.arcSvg {
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    left: -450px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Items container - positioned at arc center (off-screen left) */
+.itemsContainer {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: auto;
+}
+
+.courseItem {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 100px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform-origin: center center;
+}
+
+.courseItem:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.courseItem.active {
+    color: var(--text-primary);
+    background: rgba(var(--course-rgb), 0.2);
+    border-color: var(--course-color);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    padding: 1rem 2.5rem;
+}
+
+.name {
+    position: relative;
+    z-index: 1;
+}
+
+.activeIndicator {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -4px;
+    height: 3px;
+    background: var(--course-color);
+    border-radius: 2px;
+}
+
+.glow {
+    position: absolute;
+    inset: -15px;
+    background: radial-gradient(ellipse at center,
+            rgba(var(--course-rgb), 0.35) 0%,
+            transparent 70%);
+    border-radius: 100px;
+    filter: blur(20px);
+    z-index: -1;
+    animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* Scroll indicators - positioned below active item area */
+.scrollIndicators {
+    position: absolute;
+    left: 200px;
+    top: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    pointer-events: auto;
+}
+
+.scrollBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.scrollBtn:hover:not(.disabled) {
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.scrollBtn.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .arcSvg {
+        left: -500px;
+    }
+
+    .itemsContainer {
+        left: 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        display: none;
+    }
+
+    .arcSvg {
+        width: 800px;
+        height: 800px;
+        left: -550px;
+    }
+
+    .courseItem {
+        padding: 0.6rem 1.25rem;
+        font-size: var(--text-base);
+    }
+
+    .courseItem.active {
+        padding: 0.8rem 2rem;
+        font-size: var(--text-xl);
+    }
+
+    .itemsContainer {
+        left: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Mobile - Move arc to top-left corner, smaller */
+    .arcSvg {
+        width: 600px;
+        height: 600px;
+        left: -350px;
+        top: 40%;
+    }
+
+    .itemsContainer {
+        left: 10px;
+        top: 40%;
+    }
+
+    .courseItem {
+        padding: 0.5rem 1rem;
+        font-size: var(--text-sm);
+        background: rgba(0, 0, 0, 0.6);
+        /* More contrast on mobile */
+    }
+
+    .courseItem.active {
+        padding: 0.6rem 1.5rem;
+        font-size: var(--text-lg);
+    }
+
+    .scrollIndicators {
+        left: 120px;
+        top: 55%;
+    }
+
+    .scrollBtn {
+        width: 40px;
+        height: 40px;
+    }
+}
